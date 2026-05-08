@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<div class="page-container">
+  <h1 class="page-title">My Profile</h1>
+  <div class="profile-layout">
+    <div class="profile-card">
+      <div class="profile-avatar-lg"><%= user.avatar %></div>
+      <h2><%= user.name %></h2>
+      <p class="profile-email"><%= user.email %></p>
+      <p class="profile-since">Member since <%= new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></p>
+    </div>
+    <div class="profile-actions-card">
+      <h2>Quick Links</h2>
+      <a href="/checkout/orders" class="profile-link">📦 My Orders</a>
+      <a href="/products" class="profile-link">🛍️ Continue Shopping</a>
+      <a href="/cart" class="profile-link">🛒 View Cart</a>
+      <form action="/auth/signout" method="POST" style="margin-top: 1rem">
+        <button type="submit" class="btn-ghost-sm">Sign Out</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

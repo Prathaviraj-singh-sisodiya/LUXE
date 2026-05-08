@@ -1,0 +1,36 @@
+<div class="product-card" data-id="<%= product.id %>">
+  <div class="product-image-wrap">
+    <a href="/products/<%= product.id %>">
+      <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+    </a>
+    <% if (product.badge) { %>
+      <span class="product-badge badge-<%= product.badge.toLowerCase() %>"><%= product.badge %></span>
+    <% } %>
+    <div class="product-actions">
+      <form action="/cart/add" method="POST" class="add-to-cart-form">
+        <input type="hidden" name="productId" value="<%= product.id %>">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="btn-add-cart" title="Add to Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          Add to Cart
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="product-info">
+    <p class="product-category"><%= product.category %></p>
+    <h3 class="product-name"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+    <div class="product-meta">
+      <div class="product-rating">
+        <span class="stars">★ <%= product.rating %></span>
+        <span class="review-count">(<%= product.reviews %>)</span>
+      </div>
+      <div class="product-price">
+        <span class="price-current">$<%= product.price.toFixed(2) %></span>
+        <% if (product.originalPrice) { %>
+          <span class="price-original">$<%= product.originalPrice.toFixed(2) %></span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>

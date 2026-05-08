@@ -1,0 +1,100 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <nav class="breadcrumb">
+    <a href="/">Home</a> › <a href="/products">Products</a> › <a href="/products?category=<%= product.category %>"><%= product.category %></a> › <%= product.name %>
+  </nav>
+
+  <div class="product-detail">
+    <div class="product-detail-images">
+      <img src="<%= product.image %>" alt="<%= product.name %>" class="product-main-img">
+    </div>
+
+    <div class="product-detail-info">
+      <p class="detail-category"><%= product.category.toUpperCase() %></p>
+      <h1 class="detail-name"><%= product.name %></h1>
+
+      <div class="detail-rating">
+        <span class="stars-large">★★★★★</span>
+        <span class="detail-rating-num"><%= product.rating %></span>
+        <span class="detail-reviews">(<%= product.reviews %> reviews)</span>
+      </div>
+
+      <div class="detail-price">
+        <span class="detail-price-current">$<%= product.price.toFixed(2) %></span>
+        <% if (product.originalPrice) { %>
+          <span class="detail-price-original">$<%= product.originalPrice.toFixed(2) %></span>
+          <span class="detail-discount">Save $<%= (product.originalPrice - product.price).toFixed(2) %></span>
+        <% } %>
+      </div>
+
+      <p class="detail-description"><%= product.description %></p>
+
+      <div class="detail-stock">
+        <% if (product.stock > 10) { %>
+          <span class="stock-ok">✓ In Stock</span>
+        <% } else if (product.stock > 0) { %>
+          <span class="stock-low">⚡ Only <%= product.stock %> left</span>
+        <% } else { %>
+          <span class="stock-out">✗ Out of Stock</span>
+        <% } %>
+      </div>
+
+      <form action="/cart/add" method="POST" class="detail-cart-form">
+        <input type="hidden" name="productId" value="<%= product.id %>">
+        <div class="qty-selector">
+          <label>Quantity</label>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" id="qty-minus">−</button>
+            <input type="number" name="quantity" value="1" min="1" max="<%= product.stock %>" id="qty-input">
+            <button type="button" class="qty-btn" id="qty-plus">+</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-add-cart-large" <%= product.stock === 0 ? 'disabled' : '' %>>
+          Add to Cart
+        </button>
+      </form>
+
+      <div class="detail-features">
+        <div class="feature">
+          <span>🚚</span>
+          <div><strong>Free Shipping</strong><span>Orders over $75</span></div>
+        </div>
+        <div class="feature">
+          <span>↩️</span>
+          <div><strong>30-Day Returns</strong><span>Hassle-free policy</span></div>
+        </div>
+        <div class="feature">
+          <span>🔒</span>
+          <div><strong>Secure Payment</strong><span>SSL encrypted</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <% if (related.length) { %>
+  <section class="related-section">
+    <h2>You May Also Like</h2>
+    <div class="products-grid">
+      <% related.forEach(p => { %>
+        <%- include('../partials/product-card', { product: p }) %>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+</div>
+
+<script>
+  document.getElementById('qty-minus').addEventListener('click', () => {
+    const i = document.getElementById('qty-input');
+    if (parseInt(i.value) > 1) i.value = parseInt(i.value) - 1;
+  });
+  document.getElementById('qty-plus').addEventListener('click', () => {
+    const i = document.getElementById('qty-input');
+    const max = parseInt(i.max);
+    if (parseInt(i.value) < max) i.value = parseInt(i.value) + 1;
+  });
+</script>
+
+<%- include('../partials/footer') %>

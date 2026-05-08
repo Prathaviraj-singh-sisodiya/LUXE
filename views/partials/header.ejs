@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | LUXE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- Flash Messages -->
+<% if (flashSuccess && flashSuccess.length) { %>
+  <div class="flash flash-success"><%= flashSuccess[0] %> <button class="flash-close">×</button></div>
+<% } %>
+<% if (flashError && flashError.length) { %>
+  <div class="flash flash-error"><%= flashError[0] %> <button class="flash-close">×</button></div>
+<% } %>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">LUXE</a>
+
+    <div class="nav-links">
+      <a href="/products">Shop</a>
+      <a href="/products?category=electronics">Electronics</a>
+      <a href="/products?category=clothing">Clothing</a>
+      <a href="/products?category=accessories">Accessories</a>
+      <a href="/products?category=home">Home</a>
+    </div>
+
+    <div class="nav-actions">
+      <form class="nav-search" action="/products" method="GET">
+        <input type="text" name="q" placeholder="Search…" autocomplete="off">
+        <button type="submit">⌕</button>
+      </form>
+
+      <a href="/cart" class="cart-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <% if (cartCount > 0) { %><span class="cart-badge"><%= cartCount %></span><% } %>
+      </a>
+
+      <% if (user) { %>
+        <div class="user-menu">
+          <div class="user-avatar"><%= user.avatar %></div>
+          <div class="user-dropdown">
+            <span class="user-name"><%= user.name %></span>
+            <a href="/profile">My Profile</a>
+            <a href="/checkout/orders">My Orders</a>
+            <form action="/auth/signout" method="POST">
+              <button type="submit" class="signout-btn">Sign Out</button>
+            </form>
+          </div>
+        </div>
+      <% } else { %>
+        <a href="/auth/signin" class="btn-nav-auth">Sign In</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<main>

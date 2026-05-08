@@ -1,0 +1,91 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <h1 class="page-title">Your Cart <% if (cart.length) { %><span class="cart-count-label">(<%= cart.reduce((s,i)=>s+i.quantity,0) %> items)</span><% } %></h1>
+
+  <% if (cart.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-icon">🛍️</div>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added anything yet.</p>
+      <a href="/products" class="btn-primary">Start Shopping</a>
+    </div>
+  <% } else { %>
+    <div class="cart-layout">
+      <div class="cart-items">
+        <% cart.forEach(item => { %>
+          <div class="cart-item">
+            <img src="<%= item.image %>" alt="<%= item.name %>" class="cart-item-img">
+            <div class="cart-item-details">
+              <h3><a href="/products/<%= item.id %>"><%= item.name %></a></h3>
+              <p class="cart-item-price">$<%= item.price.toFixed(2) %> each</p>
+            </div>
+            <form action="/cart/update" method="POST" class="cart-qty-form">
+              <input type="hidden" name="productId" value="<%= item.id %>">
+              <div class="cart-qty">
+                <button type="button" class="qty-btn cart-dec">−</button>
+                <input type="number" name="quantity" value="<%= item.quantity %>" min="0" max="99" class="cart-qty-input" onchange="this.form.submit()">
+                <button type="button" class="qty-btn cart-inc">+</button>
+              </div>
+            </form>
+            <div class="cart-item-total">$<%= (item.price * item.quantity).toFixed(2) %></div>
+            <form action="/cart/remove" method="POST">
+              <input type="hidden" name="productId" value="<%= item.id %>">
+              <button type="submit" class="cart-remove" title="Remove">✕</button>
+            </form>
+          </div>
+        <% }) %>
+
+        <div class="cart-footer-row">
+          <form action="/cart/clear" method="POST">
+            <button type="submit" class="btn-ghost-sm">Clear Cart</button>
+          </form>
+          <a href="/products" class="btn-ghost-sm">Continue Shopping</a>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span>$<%= total.toFixed(2) %></span>
+        </div>
+        <div class="summary-line">
+          <span>Shipping</span>
+          <span><%= total >= 75 ? 'Free' : '$9.99' %></span>
+        </div>
+        <div class="summary-line">
+          <span>Tax (10%)</span>
+          <span>$<%= (total * 0.1).toFixed(2) %></span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-line summary-total">
+          <span>Total</span>
+          <span>$<%= (total + (total < 75 ? 9.99 : 0) + total * 0.1).toFixed(2) %></span>
+        </div>
+        <% if (total < 75) { %>
+          <p class="shipping-notice">Add $<%= (75 - total).toFixed(2) %> more for free shipping!</p>
+        <% } %>
+        <a href="/checkout" class="btn-primary btn-full">Proceed to Checkout</a>
+        <div class="secure-notice">🔒 Secure & Encrypted Checkout</div>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<script>
+  document.querySelectorAll('.cart-dec').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = btn.closest('.cart-qty').querySelector('input');
+      if (parseInt(input.value) > 0) { input.value = parseInt(input.value) - 1; input.form.submit(); }
+    });
+  });
+  document.querySelectorAll('.cart-inc').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = btn.closest('.cart-qty').querySelector('input');
+      input.value = parseInt(input.value) + 1; input.form.submit();
+    });
+  });
+</script>
+
+<%- include('../partials/footer') %>

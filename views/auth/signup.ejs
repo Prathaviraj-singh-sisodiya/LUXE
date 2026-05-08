@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">LUXE</div>
+    <h1>Create Account</h1>
+    <p class="auth-sub">Join LUXE for exclusive access</p>
+
+    <% if (errors && errors.length) { %>
+      <div class="auth-errors">
+        <% errors.forEach(e => { %><p>⚠ <%= e.msg %></p><% }) %>
+      </div>
+    <% } %>
+
+    <form action="/auth/signup" method="POST" class="auth-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" required placeholder="John Doe" value="<%= locals.formData ? formData.name || '' : '' %>" autofocus>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" required placeholder="you@example.com" value="<%= locals.formData ? formData.email || '' : '' %>">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="At least 6 characters">
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" name="confirmPassword" required placeholder="Repeat password">
+      </div>
+      <button type="submit" class="btn-primary btn-full">Create Account</button>
+    </form>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <p class="auth-switch">Already have an account? <a href="/auth/signin">Sign In</a></p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

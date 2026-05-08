@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <div class="shop-header">
+    <h1>All Products</h1>
+    <% if (query) { %>
+      <p class="search-result-info">Search results for "<strong><%= query %></strong>" — <%= products.length %> found</p>
+    <% } %>
+  </div>
+
+  <div class="shop-layout">
+    <!-- Filters Sidebar -->
+    <aside class="shop-sidebar">
+      <div class="filter-group">
+        <h3>Category</h3>
+        <% categories.forEach(cat => { %>
+          <a href="/products?category=<%= cat %>&sort=<%= currentSort %>" 
+             class="filter-link <%= currentCategory === cat ? 'active' : '' %>">
+            <%= cat.charAt(0).toUpperCase() + cat.slice(1) %>
+          </a>
+        <% }) %>
+      </div>
+
+      <div class="filter-group">
+        <h3>Sort By</h3>
+        <% const sorts = [
+          { val: '', label: 'Featured' },
+          { val: 'price-asc', label: 'Price: Low to High' },
+          { val: 'price-desc', label: 'Price: High to Low' },
+          { val: 'rating', label: 'Top Rated' },
+          { val: 'name', label: 'Name A–Z' }
+        ] %>
+        <% sorts.forEach(s => { %>
+          <a href="/products?category=<%= currentCategory %>&sort=<%= s.val %>"
+             class="filter-link <%= currentSort === s.val ? 'active' : '' %>">
+            <%= s.label %>
+          </a>
+        <% }) %>
+      </div>
+    </aside>
+
+    <!-- Products Grid -->
+    <div class="shop-content">
+      <% if (products.length === 0) { %>
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <h2>No products found</h2>
+          <p>Try adjusting your filters or search term.</p>
+          <a href="/products" class="btn-primary">Clear Filters</a>
+        </div>
+      <% } else { %>
+        <div class="products-count"><%= products.length %> products</div>
+        <div class="products-grid">
+          <% products.forEach(product => { %>
+            <%- include('../partials/product-card', { product }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
